@@ -27,6 +27,7 @@ export default function VimeoEmbed({ videoId, title }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const wrapRef = useRef(null);
 
   const [showContactModal, setShowContactModal] = useState(false);
@@ -166,17 +167,27 @@ export default function VimeoEmbed({ videoId, title }) {
             onSubmit={handleSubmit}
           >
             <p className={styles.modalLabel}>Cette vidéo est protégée</p>
-            <input
-              type="password"
-              className={styles.modalInput}
-              placeholder="Mot de passe"
-              value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-                setError(false);
-              }}
-              autoFocus
-            />
+            <div className={styles.passwordField}>
+              <input
+                type={showPassword ? "text" : "password"}
+                className={styles.modalInput}
+                placeholder="Mot de passe"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError(false);
+                }}
+                autoFocus
+              />
+              <button
+                type="button"
+                className={styles.passwordToggle}
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+              >
+                {showPassword ? "Masquer" : "Afficher"}
+              </button>
+            </div>
             {error && (
               <p className={styles.modalError}>Mot de passe incorrect.</p>
             )}

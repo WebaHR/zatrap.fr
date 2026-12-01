@@ -270,6 +270,31 @@
   outline-offset: 2px;
 }
 
+.passwordField {
+  position: relative;
+}
+
+.passwordField .modalInput {
+  padding-right: 5rem;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.passwordToggle:hover {
+  color: var(--color-text);
+}
+
 .requestCodeButton {
   display: inline-flex;
   margin-top: 0.75rem;
