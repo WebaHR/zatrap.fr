@@ -6,6 +6,8 @@ import Script from "next/script";
 import styles from "./TwoColumns.module.css";
 import posterImage from "@/public/images/video-poster.png";
 
+const EMPTY_CONTACT_FORM = { firstName: "", lastName: "", email: "", phone: "", message: "" };
+
 export default function VimeoEmbed({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -13,6 +15,55 @@ export default function VimeoEmbed({ videoId, title }) {
   const [error, setError] = useState(false);
   const [checking, setChecking] = useState(false);
   const wrapRef = useRef(null);
+
+  const [showContactModal, setShowContactModal] = useState(false);
+  const [contactForm, setContactForm] = useState(EMPTY_CONTACT_FORM);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactError, setContactError] = useState("");
+  const [contactSent, setContactSent] = useState(false);
+
+  function updateContactField(field) {
+    return (event) => {
+      setContactForm((prev) => ({ ...prev, [field]: event.target.value }));
+      setContactError("");
+    };
+  }
+
+  function closeContactModal() {
+    setShowContactModal(false);
+    setContactForm(EMPTY_CONTACT_FORM);
+    setContactError("");
+    setContactSent(false);
+  }
+
+  async function handleContactSubmit(event) {
+    event.preventDefault();
+
+    if (!contactForm.firstName.trim() || !contactForm.lastName.trim() || !contactForm.email.trim()) {
+      setContactError("Merci de remplir les champs obligatoires.");
+      return;
+    }
+
+    setContactSending(true);
+    setContactError("");
+    try {
+      const response = await fetch("/api/request-video-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactForm),
+      });
+      const data = await response.json();
+      if (!data.ok) {
+        setContactError(data.error || "Envoi impossible pour le moment.");
+        return;
+      }
+      setContactSent(true);
+    } catch {
+      setContactError("Envoi impossible pour le moment.");
+    } finally {
+      setContactSending(false);
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -75,6 +126,14 @@ export default function VimeoEmbed({ videoId, title }) {
         )}
       </div>
 
+      <button
+        type="button"
+        className={styles.requestCodeButton}
+        onClick={() => setShowContactModal(true)}
+      >
+        Demander le code de visionnage
+      </button>
+
       {showModal && (
         <div
           className={styles.modalOverlay}
@@ -116,6 +175,83 @@ export default function VimeoEmbed({ videoId, title }) {
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {showContactModal && (
+        <div className={styles.modalOverlay} onClick={closeContactModal}>
+          {contactSent ? (
+            <div
+              className={styles.modalBox}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Demande envoyée"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <p className={styles.modalLabel}>Votre demande a bien été envoyée. Nous vous recontacterons rapidement.</p>
+              <div className={styles.modalActions}>
+                <button type="button" className={styles.modalSubmit} onClick={closeContactModal}>
+                  Fermer
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form
+              className={styles.modalBox}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Demander le code de visionnage"
+              onClick={(event) => event.stopPropagation()}
+              onSubmit={handleContactSubmit}
+            >
+              <p className={styles.modalLabel}>Demander le code de visionnage</p>
+              <input
+                type="text"
+                className={styles.modalInput}
+                placeholder="Prénom *"
+                value={contactForm.firstName}
+                onChange={updateContactField("firstName")}
+                autoFocus
+              />
+              <input
+                type="text"
+                className={styles.modalInput}
+                placeholder="Nom *"
+                value={contactForm.lastName}
+                onChange={updateContactField("lastName")}
+              />
+              <input
+                type="email"
+                className={styles.modalInput}
+                placeholder="Email *"
+                value={contactForm.email}
+                onChange={updateContactField("email")}
+              />
+              <input
+                type="tel"
+                className={styles.modalInput}
+                placeholder="Téléphone"
+                value={contactForm.phone}
+                onChange={updateContactField("phone")}
+              />
+              <textarea
+                className={styles.modalTextarea}
+                placeholder="Message"
+                value={contactForm.message}
+                onChange={updateContactField("message")}
+                rows={3}
+              />
+              {contactError && <p className={styles.modalError}>{contactError}</p>}
+              <div className={styles.modalActions}>
+                <button type="button" className={styles.modalCancel} onClick={closeContactModal}>
+                  Annuler
+                </button>
+                <button type="submit" className={styles.modalSubmit} disabled={contactSending}>
+                  {contactSending ? "Envoi…" : "Envoyer"}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       )}
     </>
