@@ -208,7 +208,7 @@ export default function VimeoEmbed({ videoId, title }) {
               <input
                 type="text"
                 className={styles.modalInput}
-                placeholder="Prénom *"
+                placeholder="Prénom - Firstname *"
                 value={contactForm.firstName}
                 onChange={updateContactField("firstName")}
                 autoFocus
