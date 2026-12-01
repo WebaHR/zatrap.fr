@@ -17,6 +17,10 @@ const workSans = Work_Sans({
 export const metadata = {
   title: "Zatrap'",
   description: "Site officiel de Zatrap'",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
