@@ -73,11 +73,13 @@ export async function POST(request) {
     });
 
     if (error) {
+      console.error("Resend error:", error);
       return Response.json({ ok: false, error: "Envoi impossible pour le moment." }, { status: 502 });
     }
 
     return Response.json({ ok: true });
-  } catch {
+  } catch (err) {
+    console.error("Request-video-code error:", err);
     return Response.json({ ok: false, error: "Envoi impossible pour le moment." }, { status: 500 });
   }
 }
