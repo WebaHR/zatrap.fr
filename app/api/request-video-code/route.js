@@ -5,6 +5,28 @@ const WINDOW_MS = 10 * 60 * 1000;
 const attempts = new Map();
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RECAPTCHA_MIN_SCORE = 0.5;
+
+async function verifyRecaptcha(token, ip) {
+  if (!process.env.RECAPTCHA_SECRET_KEY) return true;
+  if (!token) return false;
+
+  try {
+    const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        secret: process.env.RECAPTCHA_SECRET_KEY,
+        response: token,
+        remoteip: ip,
+      }),
+    });
+    const data = await response.json();
+    return data.success && data.score >= RECAPTCHA_MIN_SCORE && data.action === "request_code";
+  } catch {
+    return false;
+  }
+}
 
 function getClientIp(request) {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -51,6 +73,14 @@ export async function POST(request) {
   if (!firstName || !lastName || !email || !EMAIL_REGEX.test(email)) {
     return Response.json(
       { ok: false, error: "Veuillez remplir correctement les champs obligatoires." },
+      { status: 400 }
+    );
+  }
+
+  const recaptchaOk = await verifyRecaptcha(body.recaptchaToken, ip);
+  if (!recaptchaOk) {
+    return Response.json(
+      { ok: false, error: "Vérification anti-spam échouée, merci de réessayer." },
       { status: 400 }
     );
   }

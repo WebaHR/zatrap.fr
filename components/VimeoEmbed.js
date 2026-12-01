@@ -7,6 +7,19 @@ import styles from "./TwoColumns.module.css";
 import posterImage from "@/public/images/video-poster.png";
 
 const EMPTY_CONTACT_FORM = { firstName: "", lastName: "", email: "", phone: "", message: "" };
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+function getRecaptchaToken(action) {
+  return new Promise((resolve, reject) => {
+    if (!window.grecaptcha) {
+      reject(new Error("reCAPTCHA non chargé"));
+      return;
+    }
+    window.grecaptcha.ready(() => {
+      window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).then(resolve).catch(reject);
+    });
+  });
+}
 
 export default function VimeoEmbed({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
@@ -47,10 +60,11 @@ export default function VimeoEmbed({ videoId, title }) {
     setContactSending(true);
     setContactError("");
     try {
+      const recaptchaToken = RECAPTCHA_SITE_KEY ? await getRecaptchaToken("request_code") : undefined;
       const response = await fetch("/api/request-video-code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(contactForm),
+        body: JSON.stringify({ ...contactForm, recaptchaToken }),
       });
       const data = await response.json();
       if (!data.ok) {
@@ -93,6 +107,10 @@ export default function VimeoEmbed({ videoId, title }) {
 
   return (
     <>
+      {RECAPTCHA_SITE_KEY && (
+        <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />
+      )}
+
       <div className={styles.videoWrap} ref={wrapRef}>
         {playing ? (
           <>
