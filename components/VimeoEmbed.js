@@ -230,7 +230,7 @@ export default function VimeoEmbed({ videoId, title }) {
               <input
                 type="tel"
                 className={styles.modalInput}
-                placeholder="Téléphone"
+                placeholder="Téléphone - Phone"
                 value={contactForm.phone}
                 onChange={updateContactField("phone")}
               />
