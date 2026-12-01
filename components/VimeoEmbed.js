@@ -216,7 +216,7 @@ export default function VimeoEmbed({ videoId, title }) {
               <input
                 type="text"
                 className={styles.modalInput}
-                placeholder="Nom *"
+                placeholder="Nom - Last Name*"
                 value={contactForm.lastName}
                 onChange={updateContactField("lastName")}
               />
