@@ -60,7 +60,7 @@ export async function POST(request) {
   try {
     const { error } = await resend.emails.send({
       from: "Zatrap <contact@zatrap.fr>",
-      to: process.env.CONTACT_EMAIL?.trim(),
+      to: (process.env.CONTACT_EMAIL ?? "").split(",").map((addr) => addr.trim()).filter(Boolean),
       replyTo: email,
       subject: `Demande de code de visionnage — ${firstName} ${lastName}`,
       html: `
