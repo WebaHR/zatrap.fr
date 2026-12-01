@@ -244,10 +244,10 @@ export default function VimeoEmbed({ videoId, title }) {
               {contactError && <p className={styles.modalError}>{contactError}</p>}
               <div className={styles.modalActions}>
                 <button type="button" className={styles.modalCancel} onClick={closeContactModal}>
-                  Annuler
+                  Annuler - Cancel
                 </button>
                 <button type="submit" className={styles.modalSubmit} disabled={contactSending}>
-                  {contactSending ? "Envoi…" : "Envoyer"}
+                  {contactSending ? "Envoi…" : "Envoyer - Send"}
                 </button>
               </div>
             </form>
