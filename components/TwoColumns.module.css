@@ -65,6 +65,11 @@
   max-height: 3000px;
 }
 
+.videoTextCollapsed {
+  max-height: 181px;
+  overflow: hidden;
+}
+
 .readMoreButton {
   display: inline-flex;
   align-items: center;

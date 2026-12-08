@@ -39,7 +39,7 @@ export default function ExpandableVideoText() {
       <div
         id="video-text-panel"
         className={`${styles.textContent} ${
-          expanded ? styles.textContentExpanded : styles.textContentCollapsed
+          expanded ? styles.textContentExpanded : styles.videoTextCollapsed
         }`}
       >
         <p className={styles.videoParagraph}>
