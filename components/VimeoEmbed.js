@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Script from "next/script";
 import styles from "./TwoColumns.module.css";
@@ -28,7 +28,6 @@ export default function VimeoEmbed({ videoId, title }) {
   const [error, setError] = useState(false);
   const [checking, setChecking] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const wrapRef = useRef(null);
 
   const [showContactModal, setShowContactModal] = useState(false);
   const [contactForm, setContactForm] = useState(EMPTY_CONTACT_FORM);
@@ -98,7 +97,6 @@ export default function VimeoEmbed({ videoId, title }) {
       setPassword("");
       setShowModal(false);
       setPlaying(true);
-      wrapRef.current?.requestFullscreen?.().catch(() => {});
     } catch {
       setError(true);
     } finally {
@@ -112,7 +110,7 @@ export default function VimeoEmbed({ videoId, title }) {
         <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />
       )}
 
-      <div className={styles.videoWrap} ref={wrapRef}>
+      <div className={styles.videoWrap}>
         {playing ? (
           <>
             <iframe
