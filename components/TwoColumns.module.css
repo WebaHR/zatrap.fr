@@ -301,8 +301,8 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-muted);
-  font-size: 0.85rem;
+  color: #f00;
+  font-size: 1.05rem;
   text-decoration: underline;
   cursor: pointer;
 }
