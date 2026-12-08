@@ -62,7 +62,7 @@ export default function ExpandableVideoText() {
           aria-label={expanded ? "Fermer la présentation" : "Lire la présentation"}
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? "Lire moins" : "Lire plus"}
+          {expanded ? "Lire moins" : "English version"}
           <svg
             width="20"
             height="12"
