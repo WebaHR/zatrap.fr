@@ -45,7 +45,7 @@ export default function ExpandableVideoText() {
       <p className={styles.videoTagline}>An Anthropological Odyssey</p>
       <div className={styles.videoTextContent}>
         <p className={styles.videoByline}>
-          Immersive installation by Régis Granville
+          Régis Granville&rsquo;s Immersive Installation
         </p>
         <p className={styles.videoParagraph}>
           The zatrap&apos;, a traditional Martinican crab trap, becomes
