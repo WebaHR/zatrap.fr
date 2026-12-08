@@ -71,8 +71,8 @@ export default function ExpandableVideoText() {
           awakening.
         </p>
         <p className={styles.videoNote}>
-          &ldquo;A 2-minute 3D animated video of the project is
-          available right here on the site&rdquo;.
+          &quot;A two-minute 3D animation video of the project is
+          available right here on the website&quot;.
         </p>
       </div>
     </>
