@@ -79,7 +79,7 @@ export default function ExpandableBio() {
           with the living world.
         </p>
         <p className={`${styles.paragraph} ${styles.paragraphItalic}`}>
-          Now it is up to you to bring it to life...
+          Now... it is up to you to bring it to
         </p>
       </div>
       <button
