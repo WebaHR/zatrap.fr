@@ -48,11 +48,11 @@ export default function ExpandableVideoText() {
           Régis Granville&rsquo;s Immersive Installation
         </p>
         <p className={styles.videoParagraph}>
-          The zatrap&apos;, a traditional Martinican crab trap, becomes
-          here the pivot of a universal reflection. Régis Granville, an
-          artist living and working in Paris, repurposes this everyday
-          object to turn the visitor into the protagonist of an
-          initiatory experience: that of capturing oneself.
+          The zatrap&rsquo;, a traditional Martinican crab trap, serves
+          here as the pivot for a universal meditation. Paris-based
+          artist Régis Granville subverts this everyday object to turn
+          the visitor into an active participant in an initiatory
+          journey: the capture of the self.
         </p>
         <p className={styles.videoParagraph}>
           In four acts, the installation invites a sensory immersion —
