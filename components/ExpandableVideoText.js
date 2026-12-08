@@ -54,33 +54,35 @@ export default function ExpandableVideoText() {
 
         <hr className={styles.videoSeparator} />
 
-        <button
-          type="button"
-          className={styles.readMoreButton}
-          aria-expanded={expanded}
-          aria-controls="video-text-panel"
-          aria-label={expanded ? "Fermer la présentation" : "Lire la présentation"}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded ? "Lire moins" : "English version"}
-          <svg
-            width="20"
-            height="12"
-            viewBox="0 0 20 12"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className={`${styles.readMoreIcon} ${expanded ? styles.readMoreIconOpen : ""}`}
-            aria-hidden="true"
+        {!expanded && (
+          <button
+            type="button"
+            className={styles.readMoreButton}
+            aria-expanded={expanded}
+            aria-controls="video-text-panel"
+            aria-label="Lire la présentation"
+            onClick={() => setExpanded(true)}
           >
-            <path
-              d="M1 1L10 10L19 1"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+            English version
+            <svg
+              width="20"
+              height="12"
+              viewBox="0 0 20 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className={styles.readMoreIcon}
+              aria-hidden="true"
+            >
+              <path
+                d="M1 1L10 10L19 1"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
 
         <h3 className={styles.videoTitle}>ZATRAP&apos; – THE SACRED BAIT</h3>
         <p className={styles.videoTagline}>An Anthropological Odyssey</p>
@@ -114,6 +116,36 @@ export default function ExpandableVideoText() {
           &quot;A two-minute 3D animation video of the project is
           available right here on the website&quot;.
         </p>
+
+        {expanded && (
+          <button
+            type="button"
+            className={styles.readMoreButton}
+            aria-expanded={expanded}
+            aria-controls="video-text-panel"
+            aria-label="Fermer la présentation"
+            onClick={() => setExpanded(false)}
+          >
+            Lire moins
+            <svg
+              width="20"
+              height="12"
+              viewBox="0 0 20 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className={`${styles.readMoreIcon} ${styles.readMoreIconOpen}`}
+              aria-hidden="true"
+            >
+              <path
+                d="M1 1L10 10L19 1"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
       </div>
     </>
   );
