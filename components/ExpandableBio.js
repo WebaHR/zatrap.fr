@@ -45,6 +45,40 @@ export default function ExpandableBio() {
         <p className={`${styles.paragraph} ${styles.paragraphItalic}`}>
           À vous, désormais, de la faire naître...
         </p>
+
+        <hr className={styles.videoSeparator} />
+
+        <h2 className={styles.heading}>Régis Granville, visual artist and sculptor</h2>
+        <p className={styles.paragraph}>
+          Beyond the canvas, the artist frees the work from its
+          traditional frame to create immersive installations in which
+          the viewer becomes an active participant. This is the heart
+          of his masterwork, Zatrap&rsquo;. Inspired by the Martinican
+          tradition of the land-crab trap and the mythical fiddler crab
+          — poetically nicknamed &ldquo;Cé ma faute&rdquo; (&ldquo;it&apos;s
+          my fault&rdquo;) for the motion of its claw recalling a mea
+          culpa — this monumental device transcends folklore to become
+          a universal anthropological odyssey.
+        </p>
+        <p className={styles.paragraph}>
+          Here, modern man, a prisoner of his certainties, is invited
+          to let himself be trapped in order to better free himself.
+          From the mineral arch to the memorial lair, the visitor
+          passes through a total sensory rite of passage where the
+          echoes of Eugène Mona resound alongside the grandeur of
+          Verdi. A true humanist shock for a hyper-connected yet
+          isolated age, Zatrap&rsquo; and the work of Régis Granville
+          recall the essential: to break through indifference, awaken
+          the five senses, and reconnect with the depths of
+          one&apos;s own Self. Because in the end, Zatrap&rsquo; is not
+          merely an installation — it is an experience to be seen,
+          heard, breathed, tasted, and touched in a single organic
+          breath: it is an offering, a truth laid bare, whispering to
+          us that there is still time to reconnect with the living.
+        </p>
+        <p className={`${styles.paragraph} ${styles.paragraphItalic}`}>
+          Now it is up to you to bring it to life...
+        </p>
       </div>
       <button
         type="button"
