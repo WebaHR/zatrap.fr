@@ -55,19 +55,20 @@ export default function ExpandableVideoText() {
           journey: the capture of the self.
         </p>
         <p className={styles.videoParagraph}>
-          In four acts, the installation invites a sensory immersion —
-          from the &ldquo;threshold of humility&rdquo; to the final
-          &ldquo;transmutation&rdquo;. The visitor moves through a
-          structure evoking the galleries of a burrow, questioning,
-          through a shift in perspective, their own human condition and
-          relationship to the living world. Between the rural memory of
-          the French Antilles, French heritage and a sacred dimension,
-          Zatrap&apos; becomes the stage for a metamorphosis: here, the
-          ritual-work transcends reality, inviting the visitor to cross
-          their own zones of shadow to reach, as trapper trapped, a
-          quest for light where the intimate finally reunites with the
-          universal. Because to trap the other is, in the end, to offer
-          oneself to the trap of awakening.
+          Spread across four acts, the installation invites a sensory
+          immersion—from the &quot;threshold of humility&quot; to the
+          final &quot;transmutation.&quot; Visitors move through a
+          structure evoking burrow tunnel, prompting them to question
+          their own human condition and relationship with the living
+          world through a shift in perspective. Bridging the rural
+          memory of the French West Indies, French heritage, and a
+          sacred dimension, Zatrap&rsquo; becomes the theater of a
+          metamorphosis. Here, the ritual artwork transcends reality,
+          inviting visitors to navigate their own shadows to achieve,
+          as both captor and captive, a quest for illumination where
+          the intimate finally reconnects with the universal. For to
+          trap another is ultimately to offer oneself up to the trap of
+          awakening.
         </p>
         <p className={styles.videoNote}>
           &ldquo;A 2-minute 3D animated video of the project is
