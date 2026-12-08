@@ -38,6 +38,42 @@ export default function ExpandableVideoText() {
           disponible ici-même sur le site ».
         </p>
       </div>
+
+      <hr className={styles.videoSeparator} />
+
+      <h3 className={styles.videoTitle}>ZATRAP&apos; – THE SACRED BAIT</h3>
+      <p className={styles.videoTagline}>An Anthropological Odyssey</p>
+      <div className={styles.videoTextContent}>
+        <p className={styles.videoByline}>
+          Immersive installation by Régis Granville
+        </p>
+        <p className={styles.videoParagraph}>
+          The zatrap&apos;, a traditional Martinican crab trap, becomes
+          here the pivot of a universal reflection. Régis Granville, an
+          artist living and working in Paris, repurposes this everyday
+          object to turn the visitor into the protagonist of an
+          initiatory experience: that of capturing oneself.
+        </p>
+        <p className={styles.videoParagraph}>
+          In four acts, the installation invites a sensory immersion —
+          from the &ldquo;threshold of humility&rdquo; to the final
+          &ldquo;transmutation&rdquo;. The visitor moves through a
+          structure evoking the galleries of a burrow, questioning,
+          through a shift in perspective, their own human condition and
+          relationship to the living world. Between the rural memory of
+          the French Antilles, French heritage and a sacred dimension,
+          Zatrap&apos; becomes the stage for a metamorphosis: here, the
+          ritual-work transcends reality, inviting the visitor to cross
+          their own zones of shadow to reach, as trapper trapped, a
+          quest for light where the intimate finally reunites with the
+          universal. Because to trap the other is, in the end, to offer
+          oneself to the trap of awakening.
+        </p>
+        <p className={styles.videoNote}>
+          &ldquo;A 2-minute 3D animated video of the project is
+          available right here on the site&rdquo;.
+        </p>
+      </div>
     </>
   );
 }
