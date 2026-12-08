@@ -50,15 +50,16 @@ export default function ExpandableBio() {
 
         <h2 className={styles.heading}>Régis Granville, visual artist and sculptor</h2>
         <p className={styles.paragraph}>
-          Beyond the canvas, the artist frees the work from its
-          traditional frame to create immersive installations in which
-          the viewer becomes an active participant. This is the heart
-          of his masterwork, Zatrap&rsquo;. Inspired by the Martinican
-          tradition of the land-crab trap and the mythical fiddler crab
-          — poetically nicknamed &ldquo;Cé ma faute&rdquo; (&ldquo;it&apos;s
-          my fault&rdquo;) for the motion of its claw recalling a mea
-          culpa — this monumental device transcends folklore to become
-          a universal anthropological odyssey.
+          Beyond the canvas, the artist liberates the artwork from its
+          traditional frame to conceive immersive installations where
+          the viewer becomes an active participant. This is the very
+          heart of his masterly project, Zatrap&rsquo;. Inspired by the
+          Martinican tradition of the land crab trap and the iconic
+          fiddler crab—poetically named &quot;Cé ma faute&quot;
+          (&quot;It&rsquo;s my fault&quot;) because the movement of its
+          claw evokes a mea culpa—, this monumental installation
+          transcends folklore to become a universal anthropological
+          odyssey.
         </p>
         <p className={styles.paragraph}>
           Here, modern man, a prisoner of his certainties, is invited
