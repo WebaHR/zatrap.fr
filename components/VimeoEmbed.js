@@ -148,7 +148,7 @@ export default function VimeoEmbed({ videoId, title }) {
         className={styles.requestCodeButton}
         onClick={() => setShowContactModal(true)}
       >
-        Demander le code de visionnage
+        Demander le code de visionnage / Ask for the viewing code
       </button>
 
       {showModal && (
