@@ -33,13 +33,7 @@ export default function ExpandableVideoText() {
         ici, l&apos;œuvre-rite transcende le réel, invitant le
         visiteur à traverser ses propres zones d&apos;ombre pour
         atteindre, en piégeur piégé, une quête de lumière où
-        l&apos;intime renoue enfin avec l&apos;universel. Parce que
-        piéger l&apos;autre, c&apos;est finalement s&apos;offrir
-        soi-même au piège de l&apos;éveil.
-      </p>
-      <p className={styles.videoNote}>
-        « Une vidéo d&apos;animation 3D de 2 minutes du projet est
-        disponible ici-même sur le site ».
+        l&apos;intime renoue
       </p>
 
       <div
@@ -48,6 +42,16 @@ export default function ExpandableVideoText() {
           expanded ? styles.textContentExpanded : styles.textContentCollapsed
         }`}
       >
+        <p className={styles.videoParagraph}>
+          enfin avec l&apos;universel. Parce que piéger l&apos;autre,
+          c&apos;est finalement s&apos;offrir soi-même au piège de
+          l&apos;éveil.
+        </p>
+        <p className={styles.videoNote}>
+          « Une vidéo d&apos;animation 3D de 2 minutes du projet est
+          disponible ici-même sur le site ».
+        </p>
+
         <hr className={styles.videoSeparator} />
 
         <h3 className={styles.videoTitle}>ZATRAP&apos; – THE SACRED BAIT</h3>
